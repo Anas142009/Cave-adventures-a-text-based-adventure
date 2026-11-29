@@ -167,7 +167,7 @@ class AdventureApp(App):
         self.counter = 1
         self.upped = False
         self.op_no = 0
-        self.returned = False
+        self.has_returned = False
         self.not_ambience = False
         if self.headbutt:
             self.headbutt.volume = 1
@@ -346,8 +346,8 @@ class AdventureApp(App):
         )
         
         self.version_label = Label(
-            text="v.1.5",
-            font_size="22sp",
+            text="v.1.5.1",
+            font_size="20sp",
             size_hint=(0.2, 0.1),
             pos_hint={'right': 0.975, 'top': 0.975},
             text_size=(Window.width * 0.2, Window.height * 0.1),
@@ -3139,17 +3139,17 @@ class AdventureApp(App):
     
     def password(self, instance):
         self.layout.clear_widgets()
-        if not hasattr(self, 'passed1') or not self.returned:
+        if not hasattr(self, 'passed1') or not self.has_returned:
             self.password_hint = "How many openings did you pass by?"
             self.passed1= True
-            self.returned = True
+            self.has_returned = True
             self.passed2 = False
         elif self.passed1 == True and not self.passed2:
             self.password_hint = "What was the button you pressed last time?"
             self.passed2 = True
         else:
             self.password_hint = "Solve: x - y\n where: x = The number of openings you passed by, y = The button you pressed last."
-            self.returned = False
+            self.has_returned = False
         self.pass_text = f"""You keep heading down. The spiral finally reaches an end, and the path is now straight. A few steps forward, you now stand directly in front of a metal door with what appears to be an elevator's keypad numbered zero through nine next to it. There is a note attached to it, it reads, "{self.password_hint}". What do you input?"""
         self.threshold = f"""You keep heading down. The spiral finally reaches an end, and the path is now straight. A few steps forward, you now stand directly in front of a metal door with what appears to be an elevator's keypad numbered zero through nine next to it."""
         self.pass_label = Label(
