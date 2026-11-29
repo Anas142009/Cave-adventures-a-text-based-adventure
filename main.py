@@ -169,6 +169,7 @@ class AdventureApp(App):
         self.op_no = 0
         self.has_returned = False
         self.not_ambience = False
+        self.no_puzzle = False
         if self.headbutt:
             self.headbutt.volume = 1
             self.headbutt.loop = False
@@ -394,6 +395,7 @@ class AdventureApp(App):
         self.layout.add_widget(self.gamename)
                 
         if hasattr(self, "hasaccess") and self.hasaccess:
+            self.archive_btn.bind(on_press=self.Rarchive)
             self.layout.add_widget(self.archive_btn)
         
         if self.ambience_on == True:
@@ -1864,8 +1866,8 @@ class AdventureApp(App):
         if self.images_on:
             self.fork_image.source = "assets/fork2.jpg"
             self.arawareru = Clock.schedule_once(lambda dt: self.make_appearance(dt, self.fork_image, 0.8, 0.1), pause_time2)
-            schedule_time = len(self.left_text) * 0.05 + 1.8
-            self.left_options = Clock.schedule_once(self.lefty, schedule_time)
+        schedule_time = len(self.left_text) * 0.05 + 1.8
+        self.left_options = Clock.schedule_once(self.lefty, schedule_time)
         
     def skip_left(self, instance):
         if self.char_index < len(self.targeted):
@@ -2300,7 +2302,7 @@ class AdventureApp(App):
             except:
                 pass
             self.char_index = 0
-            self.bigpuzzle_label.text="The buttons are: A closed book, a round table, a small chair, an un-even fork, a bent spoon, a cracked egg, a very thin spatula, a closed book, and a deep bowl." 
+            self.bigpuzzle_label.text="The buttons are: A closed book, a round table, a small chair, an un-even fork, a bent spoon, a cracked egg, a very thin spatula, a closed door, and a deep bowl." 
                 
     
     def reset_btns(self, instance):
@@ -2332,7 +2334,7 @@ class AdventureApp(App):
                 self.dumb.cancel()
             except:
                 pass
-            self.bigpuzzle_label.text="The buttons are: A closed book, a round table, a small chair, an un-even fork, a bent spoon, a cracked egg, a very thin spatula, a closed book, and a deep bowl."
+            self.bigpuzzle_label.text="The buttons are: A closed book, a round table, a small chair, an un-even fork, a bent spoon, a cracked egg, a very thin spatula, a closed door, and a deep bowl."
         self.code = ""
         self.firstinput = ""
         self.pressed_no = 0
@@ -4571,7 +4573,7 @@ class AdventureApp(App):
     
     def victory(self, dt):
         self.layout.clear_widgets()
-        if self.ambience:
+        if self.ambience_on:
             try:
                 self.ambience.stop()
             except:
