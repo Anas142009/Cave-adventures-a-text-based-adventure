@@ -8,7 +8,7 @@ icon.filename = %(source.dir)s/assets/ico.png
 source.exclude_dirs = formulas
 source.include_exts = py,png,jpg,kv,atlas,wav,mp3,jpeg,TTF
 version = 0.1.0
-requirements = python3,kivy,arabic-reshaper,python-bidi
+requirements = python3==3.13.13,hostpython3==3.13.13,kivy,python-bidi
 orientation = portrait
 fullscreen = 0
 
