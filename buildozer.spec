@@ -13,6 +13,7 @@ orientation = portrait
 fullscreen = 0
 
 android.minapi = 21
+android.release_artifact = apk
 android.accept_sdk_license = True
 p4a.branch = develop
 
