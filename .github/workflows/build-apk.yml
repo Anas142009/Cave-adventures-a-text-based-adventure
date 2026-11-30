@@ -56,13 +56,13 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$ANDROID_KEYSTORE_BASE64" \
-            | base64 --decode > "$RUNNER_TEMP/cave-adventures-release.jks"
-          chmod 600 "$RUNNER_TEMP/cave-adventures-release.jks"
-          test -s "$RUNNER_TEMP/cave-adventures-release.jks"
+            | base64 --decode > "$RUNNER_TEMP/cave-adventures-release.p12"
+          chmod 600 "$RUNNER_TEMP/cave-adventures-release.p12"
+          test -s "$RUNNER_TEMP/cave-adventures-release.p12"
 
       - name: Build signed release APK
         env:
-          P4A_RELEASE_KEYSTORE: ${{ runner.temp }}/cave-adventures-release.jks
+          P4A_RELEASE_KEYSTORE: ${{ runner.temp }}/cave-adventures-release.p12
           P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           P4A_RELEASE_KEYALIAS: caveadventures
           P4A_RELEASE_KEYALIAS_PASSWD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -77,4 +77,4 @@ jobs:
 
       - name: Remove temporary signing keystore
         if: always()
-        run: rm -f "$RUNNER_TEMP/cave-adventures-release.jks"
+        run: rm -f "$RUNNER_TEMP/cave-adventures-release.p12"
